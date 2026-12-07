@@ -31,5 +31,7 @@ int main() {
     listaDobleCentinela.imprimirLista(); // Imprime: 6 5 7
 
 
+    //prueba
+
     return 0;
 }
