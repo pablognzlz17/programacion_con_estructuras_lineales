@@ -85,6 +85,17 @@ public:
         }
      }
 
+    void invertir(){
+        Nodo<T>* aux = centinela_;
+        do {
+            // std::swap(n->siguiente, n->anterior);
+            Nodo<T>* temp = aux->anterior;
+            aux->anterior = aux->siguiente;
+            aux->siguiente = temp;
+            aux = aux->anterior;
+        } while(aux!=centinela_);
+    } 
+
     // begin(): devuelve un iterador al PRIMER nodo real de la lista.
     // Es necesario para marcar el inicio del recorrido (y lo usa el range-for).
     Iterador<T> begin() { return Iterador<T>(centinela_->siguiente); }

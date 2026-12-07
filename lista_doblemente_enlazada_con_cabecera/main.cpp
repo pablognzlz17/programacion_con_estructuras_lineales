@@ -27,11 +27,18 @@ int main() {
     listaDobleCentinela.insertarUltimo(7); // Imprime: 6 5 4 7
     listaDobleCentinela.imprimirLista(); // Imprime: 6 5 4 7
     listaDobleCentinela.borraPosicion(1); // Borra el elemento en la posición 1 (5)
-     listaDobleCentinela.borraPosicion(2); // Borra el elemento en la posición 2 (4)
+    listaDobleCentinela.borraPosicion(2); // Borra el elemento en la posición 2 (4)
     listaDobleCentinela.imprimirLista(); // Imprime: 6 5 7
 
-
-    //prueba 2
+    // invertir lista
+    listaDobleCentinela.insertarPrimero(14);
+    listaDobleCentinela.insertarPrimero(15);
+    listaDobleCentinela.insertarPrimero(16);
+    std::cout << "Lista centinela tras añadir 3 nuevos elementos: ";
+    listaDobleCentinela.imprimirLista();
+    listaDobleCentinela.invertir();
+    std::cout << "Lista centinela invertida: ";
+    listaDobleCentinela.imprimirLista();
 
     // Recorrido manual con el Iterador
     std::cout << "Iterador manual: ";
