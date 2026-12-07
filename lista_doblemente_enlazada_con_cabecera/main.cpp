@@ -27,7 +27,8 @@ int main() {
     listaDobleCentinela.insertarUltimo(7); // Imprime: 6 5 4 7
     listaDobleCentinela.imprimirLista(); // Imprime: 6 5 4 7
     listaDobleCentinela.borraPosicion(1); // Borra el elemento en la posición 1 (5)
-    listaDobleCentinela.imprimirLista(); // Imprime: 6 4 7
+     listaDobleCentinela.borraPosicion(2); // Borra el elemento en la posición 2 (4)
+    listaDobleCentinela.imprimirLista(); // Imprime: 6 5 7
 
 
     return 0;
