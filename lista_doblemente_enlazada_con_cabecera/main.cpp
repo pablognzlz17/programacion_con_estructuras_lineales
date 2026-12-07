@@ -33,5 +33,29 @@ int main() {
 
     //prueba 2
 
+    // Recorrido manual con el Iterador
+    std::cout << "Iterador manual: ";
+    for (Iterador<int> it = listaDobleCentinela.begin(); it != listaDobleCentinela.end(); ++it) {
+        std::cout << *it << " ";
+    }
+    std::cout << std::endl;
+
+    // Recorrido con range-for (usa begin/end) y modificación a través del iterador
+    for (int& valor : listaDobleCentinela) {
+        valor *= 10;
+    }
+    std::cout << "Tras multiplicar por 10: ";
+    listaDobleCentinela.imprimirLista(); // Imprime: 60 50 70
+
+    // Recorrido inverso con -- (desde el último nodo hasta begin())
+    std::cout << "Iterador inverso: ";
+    Iterador<int> it = listaDobleCentinela.end();
+    do {
+        --it;
+        if (it != listaDobleCentinela.end())
+            std::cout << *it << " ";
+    } while (it != listaDobleCentinela.begin());
+    std::cout << std::endl;
+
     return 0;
 }
