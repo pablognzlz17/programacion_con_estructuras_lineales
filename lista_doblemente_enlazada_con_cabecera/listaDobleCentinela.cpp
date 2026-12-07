@@ -1,5 +1,6 @@
 #include <iostream>
 #include "nodo.h"
+#include "iterador.h"
 
 template <typename T>
 class ListaDobleCentinela {
@@ -83,6 +84,16 @@ public:
             posicionActual++;
         }
      }
+
+    // begin(): devuelve un iterador al PRIMER nodo real de la lista.
+    // Es necesario para marcar el inicio del recorrido (y lo usa el range-for).
+    Iterador<T> begin() { return Iterador<T>(centinela_->siguiente); }
+
+    // end(): devuelve un iterador al CENTINELA, que actúa como "final de la lista".
+    // Debe existir porque los bucles comparan con != end(); al llegar al centinela
+    // el recorrido termina. Además --end() permite empezar a recorrer al revés.
+    // begin()/end() son el contrato que exige el range-for (for (T x : lista)).
+    Iterador<T> end() { return Iterador<T>(centinela_); }
 
     void imprimirLista() const {  // Imprime todos los elementos
         Nodo<T>* aux = centinela_->siguiente;
