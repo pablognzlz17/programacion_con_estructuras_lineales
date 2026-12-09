@@ -5,6 +5,7 @@
 int main() {
     ListaDobleCabecera<int> listaDobleCabecera;
     ListaDobleCentinela<int> listaDobleCentinela;
+    ListaDobleCentinela<int> listaDobleCentinela2;
 
     //inserto dos elemento en listado con cabecera
     listaDobleCabecera.insertarPrimero(1);
@@ -32,10 +33,48 @@ int main() {
 
 
     //prueba 2
+    listaDobleCentinela2.insertarPrimero(3);
+    listaDobleCentinela2.insertarPrimero(2);
+    listaDobleCentinela2.insertarPrimero(2);
+    listaDobleCentinela2.insertarPrimero(1);
+    listaDobleCentinela2.insertarPrimero(1);
+    listaDobleCentinela2.imprimirLista(); // Imprime: 1 1 2
+    listaDobleCentinela2.quitarDuplicados();
+    listaDobleCentinela2.imprimirLista(); // Imprime: 1 2
 
 
-    ListaDobleCentinela<int> resultado;
-    
+    ListaDobleCentinela<int> listaDobleCentinelaPrimera;
+    ListaDobleCentinela<int> listaDobleCentinelaSegunda;
+    ListaDobleCentinela<int> listaDobleCentinelaResultado;
+    // listaDobleCentinelaPrimera.insertarPrimero(13);
+    // listaDobleCentinelaPrimera.insertarPrimero(12);
+    listaDobleCentinelaPrimera.insertarPrimero(9);
+    listaDobleCentinelaPrimera.insertarPrimero(6);
+    listaDobleCentinelaPrimera.insertarPrimero(1);
+    // listaDobleCentinelaSegunda.insertarPrimero(14);
+    // listaDobleCentinelaSegunda.insertarPrimero(11);
+    //listaDobleCentinelaSegunda.insertarPrimero(10);
+    listaDobleCentinelaSegunda.insertarPrimero(5);
+    listaDobleCentinelaSegunda.insertarPrimero(2);
+    std::cout<< "lista1: " << std::endl;
+    listaDobleCentinelaPrimera.imprimirLista(); // Imprime: 1 6 9 1
+    std::cout << "lista2: " << std::endl;
+    listaDobleCentinelaSegunda.imprimirLista(); // Imprime: 2 5 10 
+    listaDobleCentinelaResultado.fusionarDosListasOrdenadas(listaDobleCentinelaPrimera, listaDobleCentinelaSegunda, listaDobleCentinelaResultado);
+    std::cout << "resultado: " << std::endl;
+    listaDobleCentinelaResultado.imprimirLista(); // Imprime: 1 2 5 6 9 10 
+
+
+     std::cout << "Iterador manual: ";
+    for (Iterador<int> it = listaDobleCentinelaResultado.begin(); it != listaDobleCentinelaResultado.end(); ++it) {
+        std::cout << *it << " ";
+    }
+    std::cout << std::endl;
+
+ std::cout << "Iterador manual2: ";
+     for (int& valor : listaDobleCentinelaResultado) {
+        std::cout << valor << " ";
+    }
 
     return 0;
 }
