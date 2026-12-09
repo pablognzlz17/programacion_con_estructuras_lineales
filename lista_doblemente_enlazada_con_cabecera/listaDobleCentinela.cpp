@@ -1,4 +1,5 @@
 #include <iostream>
+#include <utility>
 #include "nodo.h"
 
 template <typename T>
@@ -84,8 +85,31 @@ public:
         }
      }
 
+     void invertir(){
+        Nodo<T>* aux = &centinela_;
+        do{
+            std::swap(aux->siguiente, aux->anterior);
+            aux=aux->anterior;// al cambiarlo en el swap, para ir al siguiente nodo, hay que ir al anterior
+        } while(aux != &centinela_);
+     }
+
+     void quitarDuplicados(){
+        Nodo<T>* aux = centinela_.siguiente;
+        while(aux!=&centinela_ && aux->siguiente!=&centinela_){// para que no se rompa, ya que centinela no tine dato
+            if(aux->dato==aux->siguiente->dato){
+                desenganchar(aux->siguiente);
+            }else{
+                aux=aux->siguiente;
+            }
+        }
+     }
+
+     void fusionarDosListasOrdenadas(const ListaDobleCentinela<T>& a, constListaDobleCentinela<T>& b, resultado){
+            
+     }
+
     void imprimirLista() const {  // Imprime todos los elementos
-        Nodo<T>* aux = centinela_->siguiente;
+        Nodo<T>* aux = centinela_.siguiente;
         while(aux != centinela_) {
             std::cout << aux->dato << " ";
             aux = aux->siguiente;

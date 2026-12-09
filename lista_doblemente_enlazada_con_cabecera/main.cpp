@@ -33,5 +33,9 @@ int main() {
 
     //prueba 2
 
+
+    ListaDobleCentinela<int> resultado;
+    
+
     return 0;
 }
