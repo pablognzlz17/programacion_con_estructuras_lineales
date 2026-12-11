@@ -155,27 +155,54 @@ public:
             {
                 break;
             }
-            if(aux1->dato <= aux2->dato ){
-                std::cout << "mete el."<< aux1->dato << std::endl;
+            if (aux1->dato <= aux2->dato)
+            {
+                std::cout << "mete el." << aux1->dato << std::endl;
                 resultado.insertarUltimo(aux1->dato);
-                aux1=aux1->siguiente;
-            } else if(aux1->dato > aux2->dato ){
-                std::cout << "mete el."<< aux2->dato << std::endl;
+                aux1 = aux1->siguiente;
+            }
+            else if (aux1->dato > aux2->dato)
+            {
+                std::cout << "mete el." << aux2->dato << std::endl;
                 resultado.insertarUltimo(aux2->dato);
-                aux2=aux2->siguiente;
+                aux2 = aux2->siguiente;
             }
         }
 
-        while(aux1!=lista1.fin()){
-             resultado.insertarUltimo(aux1->dato);
-             aux1=aux1->siguiente;
+        while (aux1 != lista1.fin())
+        {
+            resultado.insertarUltimo(aux1->dato);
+            aux1 = aux1->siguiente;
         }
 
-        while(aux2!=lista2.fin()){
-             resultado.insertarUltimo(aux2->dato);
-             aux2=aux2->siguiente;
+        while (aux2 != lista2.fin())
+        {
+            resultado.insertarUltimo(aux2->dato);
+            aux2 = aux2->siguiente;
         }
         std::cout << "termina el whil..." << std::endl;
+    }
+
+    void centralDesdeLosExtremos()
+    {
+        Nodo<T> *delante = centinela_->siguiente;
+        Nodo<T> *detras = centinela_->anterior;
+
+        while (delante != detras || delante->siguiente != detras)
+        {
+            delante = delante->siguiente;
+            detras = detras->anterior;
+            if (delante == detras)
+            {
+                std::cout << "el valor del nodo central es: " << delante->dato << std::endl;
+                break;
+            }
+            else if (delante->siguiente == detras)
+            {
+                std::cout << "el valor de los nodos centrales son: " << delante->dato << " y " << detras->dato << std::endl;
+                break;
+            }
+        }
     }
 
     // begin(): devuelve un iterador al PRIMER nodo real de la lista.

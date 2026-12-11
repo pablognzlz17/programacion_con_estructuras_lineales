@@ -1,0 +1,57 @@
+#include <iostream>
+ 
+class Nodo{
+    private:
+        int dato_;
+        Nodo* siguiente_;
+    public:
+    Nodo(int dato, Nodo* siguiente){
+        dato_= dato;
+        siguiente_=siguiente;
+    }
+ 
+    int getDato()const {
+        return dato_;
+    }
+ 
+    void setDato(int dato) {
+        dato_ = dato;
+    }
+ 
+    Nodo* getSiguiente()const {
+        return siguiente_;
+    }
+ 
+    void setSiguiente(Nodo* siguiente) {
+        siguiente_ = siguiente;
+    }
+};
+
+int main() {
+   Nodo* nodo1 = new Nodo(1, nullptr);
+   Nodo* nodo2 = new Nodo(2, nodo1);
+   Nodo* nodo3 = new Nodo(3, nodo2);
+
+   
+    
+     std::cout << "Dato del primer nodo: " << nodo1->getDato() << std::endl;
+     std::cout << "Valor de siguiente: " << nodo1->getSiguiente() << std::endl;
+     std::cout << "Dato del segundo nodo: " << nodo2->getDato() << std::endl;
+     std::cout << "Valor de siguiente: " << nodo2->getSiguiente() << std::endl;
+
+     std::cout << "Valor a traves de siguiente " << nodo2->getSiguiente()->getDato()<< std::endl;
+     Nodo* aux = nodo2;
+
+     std::cout << "aux: " << aux->getDato()<< std::endl;
+     aux=aux->getSiguiente();
+     std::cout << "aux: " << aux->getDato()<< std::endl;
+     
+     Nodo* auxiliar=nodo3;
+     while(auxiliar != nullptr){
+             std::cout << "auxiliar: " << auxiliar->getDato()<< std::endl;
+             auxiliar=auxiliar->getSiguiente();
+     }
+     return 0;
+    
+
+}
