@@ -1,7 +1,9 @@
 #include <iostream>
 #include <utility>  // Para std::move
-#include "nodo.cpp" // Incluye la definición de la clase Nodo y Lista
+#include "nodo.h" // Incluye la definición de la clase Nodo y Lista
 #include <cassert> // Para assert
+#ifndef LISTA_ENLAZADA_SIMPLE_H
+#define LISTA_ENLAZADA_SIMPLE_H
 
 /**
  * @brief Clase que representa una lista simplemente enlazada de enteros.
@@ -276,3 +278,4 @@ public:
         cabeza_ = anterior;
     }
 };
+#endif // LISTA_ENLAZADA_SIMPLE_H

@@ -1,6 +1,9 @@
 #include <iostream>
 #include <cassert>
-#include "listaEnlazadaSimple.cpp"
+#include "listaEnlazadaSimple.h"
+
+#ifndef PILA_CPP
+#define PILA_CPP
 
 
 template <typename T>
@@ -32,3 +35,5 @@ class Pila{
             return lista_.getTamano();
         }
 };
+
+#endif // PILA_CPP

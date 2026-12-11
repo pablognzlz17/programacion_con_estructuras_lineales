@@ -1,7 +1,8 @@
 #include <iostream>
 #include <utility> // Para std::move
-//#include "listaEnlazadaSimple.cpp"
-#include "pila.cpp"
+#include "listaEnlazadaSimple.h"
+//#include "pila.h"
+#include "pilaListaContigua.h"
 
 int main()
 {

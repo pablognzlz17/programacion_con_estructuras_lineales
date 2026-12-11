@@ -1,5 +1,7 @@
 #include <iostream>
 #include <utility> // Para std::move
+#ifndef NODO_H
+#define NODO_H
 
 /**
  * @brief Clase que representa un nodo de una lista simplemente enlazada.
@@ -52,3 +54,5 @@ public:
         siguiente_ = siguiente;
     }
 };
+
+#endif // NODO_H
