@@ -39,7 +39,7 @@ public:
 
     bool vacia() const
     {
-        return centinela_->anterior == centinela_->siguiente;
+        return centinela_->siguiente == centinela_;
     }
 
     const Nodo<T> *primerNodo() const { return centinela_->siguiente; }

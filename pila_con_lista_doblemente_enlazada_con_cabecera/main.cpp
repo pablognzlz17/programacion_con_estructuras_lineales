@@ -86,7 +86,7 @@ int main()
     c1.encolar(3);
     c1.desencolar();
     c1.desencolar();
-    c1.desencolar();
+    c1.desencolar();c1.desencolar();
     std::cout << "frente: " << c1.frente() << std::endl;
 
     return 0;

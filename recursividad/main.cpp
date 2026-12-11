@@ -87,7 +87,7 @@ public:
 // ==========================================
 // 1. Potencia recursiva
 // ==========================================
-long long potencia(int base, int exp)
+int potencia(int base, int exp)
 {
     if (exp == 0)
     {
@@ -118,7 +118,11 @@ bool esPalindromo(const std::string &texto, int inicio, int fin)
     // - Caso base: cuando inicio >= fin
     // - Comprobar si texto[inicio] != texto[fin]
     // - Llamada recursiva acercando los índices
-    return false;
+    if(inicio>=fin){
+        return true;
+    }
+
+    return texto[inicio]==texto[fin] && esPalindromo(texto, inicio + 1, fin - 1);
 }
 
 int main()
@@ -149,8 +153,8 @@ int main()
     std::cout << "4. Palindromo:\n";
     std::string p1 = "reconocer";
     std::string p2 = "recursividad";
-    std::cout << p1 << ": " << (esPalindromo(p1, 0, p1.length() - 1) ? "SI" : "NO") << "\n";
-    std::cout << p2 << ": " << (esPalindromo(p2, 0, p2.length() - 1) ? "SI" : "NO") << "\n\n";
+    std::cout << p1 << ": " << (esPalindromo(p1, 0, static_cast<int>(p1.length()) - 1) ? "SI" : "NO") << "\n";
+    std::cout << p2 << ": " << (esPalindromo(p2, 0, static_cast<int>(p2.length()) - 1) ? "SI" : "NO") << "\n\n";
 
     // --- Pruebas Apartado 5 ---
     std::cout << "5. Profundidad con 1000 elementos:\n";
